@@ -12,10 +12,10 @@ print(count_even([]))                   # expected 0
 def is_palindrome(text):
     # TODO: return True if text reads the same forwards and backwards
     # ignore case: "Madam" should be True
-    rev_text=text.lower()
-    rev_text=rev_text[::-1]
+    cleaned=text.lower()
+    
 
-    return rev_text[::-1]==rev_text
+    return cleaned==cleaned[::-1]
 
 
 print(is_palindrome("madam"))   # True
