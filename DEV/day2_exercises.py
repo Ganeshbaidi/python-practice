@@ -38,22 +38,16 @@ def total_expenses(expenses):
     # expenses = [{"category": "food", "amount": 100}, ...]
     # TODO: return total amount
     amount=0
-    for i in range(0, len(expenses)):
-            amount+=expenses[i]["amount"]
+    for e in expenses:
+        amount+=e["amount"]
     return amount
 
 def category_totals(expenses):
-    # TODO: return {"food": 140, "travel": 30}
-    amount_food=0
-    amount_travel=0
-    for i in range(0, len(expenses)):
-        if expenses[i]["category"]=="food":
-            amount_food+=expenses[i]["amount"]
-        else:
-            amount_travel+=expenses[i]["amount"]
-
+    total={}
+    for e in expenses:
+        total[e["category"]]=total.get(e["category"],0)+e["amount"]
         
-    return {'food': amount_food, 'travel': amount_travel}
+    return total
 
 data = [
     {"category": "food", "amount": 100},
