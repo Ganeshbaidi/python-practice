@@ -21,3 +21,15 @@ def is_palindrome(text):
 print(is_palindrome("madam"))   # True
 print(is_palindrome("Madam"))   # True
 print(is_palindrome("hello"))   # False
+
+def word_count(text):
+    # TODO: return dict like {"hello": 2, "world": 1}
+    words={}
+    for word in text.split():
+        if word in words:
+            words[word]+=1
+        else: 
+            words[word]=1
+    return words
+
+print(word_count("hello world hello"))
