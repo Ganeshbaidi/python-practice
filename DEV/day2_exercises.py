@@ -33,3 +33,32 @@ def word_count(text):
     return words
 
 print(word_count("hello world hello"))
+
+def total_expenses(expenses):
+    # expenses = [{"category": "food", "amount": 100}, ...]
+    # TODO: return total amount
+    amount=0
+    for i in range(0, len(expenses)):
+            amount+=expenses[i]["amount"]
+    return amount
+
+def category_totals(expenses):
+    # TODO: return {"food": 140, "travel": 30}
+    amount_food=0
+    amount_travel=0
+    for i in range(0, len(expenses)):
+        if expenses[i]["category"]=="food":
+            amount_food+=expenses[i]["amount"]
+        else:
+            amount_travel+=expenses[i]["amount"]
+
+        
+    return {'food': amount_food, 'travel': amount_travel}
+
+data = [
+    {"category": "food", "amount": 100},
+    {"category": "travel", "amount": 30},
+    {"category": "food", "amount": 40},
+]
+print(total_expenses(data))    # 170
+print(category_totals(data))   # {'food': 140, 'travel': 30}
