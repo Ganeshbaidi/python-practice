@@ -2,14 +2,20 @@ def is_anagram(s, t):
     # TODO: return True if t is an anagram of s
     if len(s) != len(t):
         return False
-    s=sorted(s)
-    t=sorted(t)
-    for i in range(0,len(s)):
-        if s[i]!=t[i]:
-            return False
+    count={}
+    for i in s:
+        if i in count:
+            count[i]+=1
+        else:
+            count[i]=1
 
+    for i in t:
+        if i not in count or count[i]==0:
+            return False
+        else:
+            count[i]-=1
     return True
-    
+   
 
 print(is_anagram("anagram", "nagaram"))  # True
 print(is_anagram("rat", "car"))          # False
