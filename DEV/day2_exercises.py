@@ -62,6 +62,14 @@ def filter_by_category(expenses,category):
 
     return result
 
+def highest_expense(expenses):
+    if not expenses:
+        return None
+    high=expenses[0]
+    for e in expenses:
+        if e["amount"]>high["amount"]:
+            high=e
+    return high
 
 
 data = [
@@ -74,3 +82,4 @@ print(total_expenses(data))    # 170
 print(category_totals(data)) # {'food': 140, 'travel': 30}
 print(add_expense(data, "lunch", 120, "food") ) 
 print(filter_by_category(data,"travel"))
+print(highest_expense(data))
