@@ -49,10 +49,28 @@ def category_totals(expenses):
         
     return total
 
+def add_expense(expenses, item, amount, category):
+    # your code here
+    expenses.append({"item":item,"amount":amount,"category":category})
+    return expenses
+
+def filter_by_category(expenses,category):
+    result=[]
+    for e in expenses:
+        if e["category"]==category:
+            result.append(e)
+
+    return result
+
+
+
 data = [
     {"category": "food", "amount": 100},
     {"category": "travel", "amount": 30},
     {"category": "food", "amount": 40},
 ]
+
 print(total_expenses(data))    # 170
-print(category_totals(data))   # {'food': 140, 'travel': 30}
+print(category_totals(data)) # {'food': 140, 'travel': 30}
+print(add_expense(data, "lunch", 120, "food") ) 
+print(filter_by_category(data,"travel"))
