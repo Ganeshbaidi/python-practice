@@ -71,6 +71,22 @@ def highest_expense(expenses):
             high=e
     return high
 
+def top_category(expenses):
+    if not expenses:
+      return None
+
+    top_cat=category_totals(expenses)
+    top=0
+    for k,v in top_cat.items():
+        if v>top:
+            top=v
+            key=k
+    return key
+
+
+
+
+    
 
 data = [
     {"category": "food", "amount": 100},
@@ -83,3 +99,4 @@ print(category_totals(data)) # {'food': 140, 'travel': 30}
 print(add_expense(data, "lunch", 120, "food") ) 
 print(filter_by_category(data,"travel"))
 print(highest_expense(data))
+print(top_category(data))
