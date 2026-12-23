@@ -1,6 +1,17 @@
 # Python Practice
 
-My journey to becoming a Generative AI / Full-Stack AI Engineer, starting 21 December 2026.
+Daily Python and DSA practice by Ganesh Baidi, part of a 90-day plan
+towards becoming a Generative AI / Full-Stack AI Engineer.
+Started 21 December 2026. One exercise, one commit, every day.
 
-## Progress
-- Day 1 (21 Dec 2026): GitHub setup and Python level check — loops, functions, lists and dictionaries.
+## What's here
+
+- `DEV/day2_exercises.py` — functions, dictionaries, expense tracker v1:
+  `total_expenses`, `category_totals`, `add_expense`,
+  `filter_by_category`, `highest_expense`, `top_category`
+- `DSA/` — Two Sum, Valid Anagram (O(n) hash map), Contains Duplicate (set)
+
+## Expense tracker
+
+Built on a list of dictionaries. Each expense has item, amount, category.
+Next: save/load from file, then menu program.
